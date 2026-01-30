@@ -1,17 +1,344 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
+import ClientsCarousel from "../components/ClientsCarousel.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="MUSCom Limited | Software Development Excellence">
+	<section class="hero">
+		<div class="hero-content">
+			<h1>
+				Building the <span class="gradient-text">Future</span> with Code
+			</h1>
+			<p>
+				MUSCom Limited delivers premium software engineering solutions.
+				We turn complex problems into elegant, scalable reality.
+			</p>
+			<div class="hero-actions">
+				<a href="#contact" class="cta-button">Start Your Project</a>
+				<a href="#services" class="secondary-button">Explore Services</a
+				>
+			</div>
+		</div>
+	</section>
+
+	<section id="services" class="services">
+		<div class="section-header">
+			<h2>Our Expertise</h2>
+			<p>Comprehensive technical solutions for modern businesses.</p>
+		</div>
+		<div class="services-grid">
+			<div class="card">
+				<div class="icon">💻</div>
+				<h3>Web Development</h3>
+				<p>
+					High-performance web applications built with modern
+					frameworks like React, Astro, and Next.js.
+				</p>
+			</div>
+			<div class="card">
+				<div class="icon">📱</div>
+				<h3>Mobile Solutions</h3>
+				<p>
+					Native and cross-platform mobile apps that provide seamless
+					user experiences.
+				</p>
+			</div>
+			<div class="card">
+				<div class="icon">☁️</div>
+				<h3>Cloud Infrastructure</h3>
+				<p>
+					Scalable cloud architectures on AWS and Azure to ensure your
+					software never sleeps.
+				</p>
+			</div>
+			<div class="card">
+				<div class="icon">⚙️</div>
+				<h3>System Consult</h3>
+				<p>
+					Expert architectural advice to optimize your existing
+					systems and workflows.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section id="about" class="about">
+		<div class="about-container">
+			<div class="about-text">
+				<h2>About MUSCom</h2>
+				<p>
+					We are a team of dedicated software craftsmen committed to
+					quality. At MUSCom Limited, we don't just write code; we
+					engineer success. Our methodology combines agile flexibility
+					with engineering rigor.
+				</p>
+				<p>
+					Founded on principles of transparency and excellence, we
+					partner with clients to deliver software that drives real
+					business value.
+				</p>
+				<a href="/team" class="secondary-button">Meet the Team</a>
+			</div>
+
+			<div class="about-stats">
+				<div class="stat-item">
+					<span class="stat-number">50+</span>
+					<span class="stat-label">Projects Delivered</span>
+				</div>
+				<div class="stat-item">
+					<span class="stat-number">100%</span>
+					<span class="stat-label">Client Satisfaction</span>
+				</div>
+			</div>
+
+			<ClientsCarousel />
+		</div>
+	</section>
+
+	<section id="contact" class="contact">
+		<div class="contact-box">
+			<h2>Ready to Innovate?</h2>
+			<p>
+				Let's discuss how MUSCom Limited can accelerate your digital
+				roadmap.
+			</p>
+			<a href="mailto:contact@muscom.com" class="cta-button">Contact Us</a
+			>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* Hero */
+	.hero {
+		padding: 14rem 2rem 8rem;
+		text-align: center;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.hero h1 {
+		font-size: clamp(3.5rem, 7vw, 5.5rem);
+		line-height: 1.1;
+		margin-bottom: 1.5rem;
+		font-weight: 800;
+		color: var(--text-main);
+		letter-spacing: -0.03em;
+	}
+
+	/* Gradient Text reused logic defined in Layout/Global but unique here if specific tweak needed. 
+       However, layout css is global. We don't need to redefine .gradient-text if it's in global css in Layout.
+       Let's check Layout. It has .gradient-text.
+    */
+
+	.hero p {
+		color: var(--text-muted);
+		font-size: 1.35rem;
+		max-width: 650px;
+		margin: 0 auto 3rem;
+		line-height: 1.6;
+		font-weight: 500;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1.25rem;
+		justify-content: center;
+	}
+
+	/* Services */
+	.services {
+		padding: 8rem 2rem;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.section-header {
+		text-align: center;
+		margin-bottom: 5rem;
+	}
+
+	.section-header h2 {
+		font-size: 3rem;
+		margin-bottom: 1rem;
+		font-weight: 800;
+		color: var(--text-main);
+	}
+
+	.section-header p {
+		color: var(--text-muted);
+		font-size: 1.2rem;
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 2.5rem;
+	}
+
+	.card {
+		background: var(--bg-white);
+		padding: 2.5rem;
+		border-radius: 24px;
+		transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+		box-shadow: var(--card-shadow);
+		border: 1px solid rgba(0, 0, 0, 0.03);
+	}
+
+	.card:hover {
+		transform: translateY(-10px);
+		box-shadow: var(--card-hover-shadow);
+	}
+
+	.card .icon {
+		font-size: 3rem;
+		margin-bottom: 1.5rem;
+		display: inline-block;
+		padding: 1rem;
+		background: linear-gradient(
+			135deg,
+			rgba(28, 77, 141, 0.1),
+			rgba(189, 232, 245, 0.3)
+		);
+		border-radius: 20px;
+	}
+
+	.card h3 {
+		font-size: 1.5rem;
+		margin-bottom: 1rem;
+		font-weight: 700;
+		color: var(--text-main);
+	}
+
+	.card p {
+		color: var(--text-muted);
+		line-height: 1.7;
+		font-size: 1.05rem;
+	}
+
+	/* About */
+	.about {
+		padding: 8rem 2rem;
+		background: #ffffff;
+		position: relative;
+	}
+
+	.about::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 100px;
+		background: linear-gradient(to bottom, var(--bg-light), #ffffff);
+	}
+
+	.about-container {
+		max-width: 1200px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		gap: 4rem;
+		align-items: center;
+		text-align: center;
+		position: relative;
+		z-index: 1;
+	}
+
+	.about-text h2 {
+		font-size: 3rem;
+		margin-bottom: 1.5rem;
+		font-weight: 800;
+	}
+
+	.about-text p {
+		color: var(--text-muted);
+		line-height: 1.9;
+		font-size: 1.2rem;
+		max-width: 800px;
+		margin: 0 auto 1.5rem;
+	}
+
+	.about-stats {
+		display: flex;
+		gap: 5rem;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.stat-item {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.stat-number {
+		font-size: 3.5rem;
+		font-weight: 800;
+		background: linear-gradient(135deg, var(--primary), var(--accent));
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.stat-label {
+		color: var(--text-muted);
+		font-weight: 600;
+		font-size: 1.1rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	/* Contact */
+	.contact {
+		padding: 8rem 2rem;
+		text-align: center;
+	}
+
+	.contact-box {
+		max-width: 900px;
+		margin: 0 auto;
+		background: linear-gradient(
+			135deg,
+			rgba(28, 77, 141, 0.05),
+			rgba(189, 232, 245, 0.15)
+		);
+		border: 1px solid rgba(28, 77, 141, 0.1);
+		padding: 5rem 2rem;
+		border-radius: 32px;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.contact h2 {
+		font-size: 2.8rem;
+		margin-bottom: 1rem;
+		font-weight: 800;
+		position: relative;
+		z-index: 1;
+	}
+
+	.contact p {
+		color: var(--text-muted);
+		margin-bottom: 2.5rem;
+		font-size: 1.3rem;
+		position: relative;
+		z-index: 1;
+	}
+
+	.contact-box .cta-button {
+		position: relative;
+		z-index: 1;
+		font-size: 1.2rem;
+		padding: 1rem 2.5rem;
+	}
+
+	/* Responsive */
+	@media (max-width: 768px) {
+		.hero h1 {
+			font-size: 2.5rem;
+		}
+
+		.about-stats {
+			gap: 2rem;
+		}
+	}
+</style>

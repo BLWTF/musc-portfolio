@@ -1,0 +1,203 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "MUSCom Limited - Premium Software Development Contractor",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div class="background-glob"></div>
+        <div class="background-glob-2"></div>
+
+        <Header />
+
+        <main>
+            <slot />
+        </main>
+
+        <Footer />
+
+        <style is:global>
+            :root {
+                --bg-light: #f4faff;
+                --bg-white: #ffffff;
+                --primary: #1c4d8d;
+                --primary-hover: #0f2854;
+                --accent: #4988c4;
+                --highlight: #f6ede1;
+                --text-main: #0f2854;
+                --text-muted: #4988c4;
+                --font-family: "Roboto", system-ui, sans-serif;
+                --card-shadow: 0 10px 30px -5px rgba(15, 40, 84, 0.08);
+                --card-hover-shadow: 0 20px 40px -5px rgba(15, 40, 84, 0.15);
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                font-family: var(--font-family);
+                background-color: var(--bg-light);
+                color: var(--text-main);
+                overflow-x: hidden;
+            }
+
+            body {
+                min-height: 100vh;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+            }
+
+            main {
+                flex: 1; /* Ensures footer stays at bottom */
+            }
+
+            /* Background Effects */
+            .background-glob {
+                position: fixed;
+                top: -10%;
+                right: -10%;
+                width: 60vw;
+                height: 60vw;
+                background: radial-gradient(
+                    circle,
+                    rgba(73, 136, 196, 0.15) 0%,
+                    rgba(244, 250, 255, 0) 70%
+                );
+                pointer-events: none;
+                z-index: -1;
+                border-radius: 50%;
+                animation: float 25s ease-in-out infinite;
+            }
+
+            .background-glob-2 {
+                position: fixed;
+                bottom: -10%;
+                left: -10%;
+                width: 50vw;
+                height: 50vw;
+                background: radial-gradient(
+                    circle,
+                    rgba(189, 232, 245, 0.4) 0%,
+                    rgba(244, 250, 255, 0) 70%
+                );
+                pointer-events: none;
+                z-index: -1;
+                border-radius: 50%;
+                animation: float-reverse 30s ease-in-out infinite;
+            }
+
+            @keyframes float {
+                0% {
+                    transform: translate(0, 0);
+                }
+                50% {
+                    transform: translate(-50px, 50px);
+                }
+                100% {
+                    transform: translate(0, 0);
+                }
+            }
+
+            @keyframes float-reverse {
+                0% {
+                    transform: translate(0, 0);
+                }
+                50% {
+                    transform: translate(30px, -30px);
+                }
+                100% {
+                    transform: translate(0, 0);
+                }
+            }
+
+            /* Shared Buttons */
+            .cta-button {
+                background: linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--accent)
+                );
+                color: white;
+                padding: 0.8rem 1.75rem;
+                border-radius: 50px;
+                text-decoration: none;
+                font-weight: 700;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                display: inline-block;
+                box-shadow: 0 4px 15px rgba(28, 77, 141, 0.25);
+                border: none;
+                cursor: pointer;
+            }
+
+            .cta-button:hover {
+                transform: translateY(-3px) scale(1.02);
+                box-shadow: 0 8px 25px rgba(73, 136, 196, 0.35);
+            }
+
+            .cta-button.small {
+                padding: 0.6rem 1.4rem;
+                font-size: 0.95rem;
+            }
+
+            .secondary-button {
+                background: var(--bg-white);
+                border: 2px solid rgba(28, 77, 141, 0.15);
+                color: var(--primary);
+                padding: 0.75rem 1.6rem;
+                border-radius: 50px;
+                text-decoration: none;
+                font-weight: 700;
+                transition: all 0.3s;
+                display: inline-block;
+            }
+
+            .secondary-button:hover {
+                border-color: var(--primary);
+                background: rgba(28, 77, 141, 0.05);
+                transform: translateY(-3px);
+            }
+
+            /* Shared Typography */
+            .gradient-text {
+                background: linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--accent)
+                );
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                display: inline-block;
+            }
+        </style>
+    </body>
+</html>

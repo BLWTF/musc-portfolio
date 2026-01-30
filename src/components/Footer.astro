@@ -1,0 +1,57 @@
+---
+
+---
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">
+            <img src="/musc-logo.png" alt="MUSCom Logo" />
+            <p>Multi User Systems & Communications Ltd</p>
+        </div>
+        <p class="copyright">
+            &copy; {new Date().getFullYear()} MUSCom Limited. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<style>
+    /* Footer */
+    footer {
+        padding: 4rem 2rem;
+        background: var(--bg-white);
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        margin-top: auto;
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .footer-logo img {
+        height: 32px;
+    }
+
+    .footer-logo p {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 1.1rem;
+    }
+
+    .copyright {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+</style>

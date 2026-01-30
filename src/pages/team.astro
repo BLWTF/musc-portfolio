@@ -1,0 +1,139 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+    title="Our Team | MUSCom Limited"
+    description="Meet the team behind MUSCom Limited - Premium Software Development"
+>
+    <section class="page-header">
+        <h1>Meet the <span class="gradient-text">Experts</span></h1>
+        <p>The visionary minds driving innovation at MUSCom Limited.</p>
+    </section>
+
+    <section class="team-grid">
+        <div class="team-member">
+            <img
+                src="/team/adegbemile-adesina-musc.png"
+                alt="Adegbemile Adesina"
+            />
+            <div class="member-info">
+                <h3>Adegbemile Adesina</h3>
+                <span class="role">Founder, CEO, Engineer</span>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <img src="/team/dawodu-oladotun-musc.png" alt="Dawodu Oladotun" />
+            <div class="member-info">
+                <h3>Dawodu Oladotun</h3>
+                <span class="role">Engineer, Project Manager</span>
+            </div>
+        </div>
+
+        <div class="team-member">
+            <img src="/team/adegbemile-bolu-musc.png" alt="Adegbemile Bolu" />
+            <div class="member-info">
+                <h3>Adegbemile Bolu</h3>
+                <span class="role">Engineer, Software</span>
+            </div>
+        </div>
+    </section>
+</Layout>
+
+<style>
+    /* Page Specific Styles */
+    section {
+        /* Reset padding handling since layout handles main padding generally, 
+           but these specific sections needed specific top padding in the original.
+           The original generic "main" had padding-top: 80px.
+           The Layout "main" doesn't strictly have it, but the header is fixed.
+           The valid "page-header" has padding 6rem which covers the fixed header overlap.
+        */
+    }
+
+    .page-header {
+        padding: 6rem 2rem 4rem;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .page-header h1 {
+        font-size: clamp(3rem, 5vw, 4rem);
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    /* .gradient-text is provided by Layout global style */
+
+    .page-header p {
+        color: var(--text-muted);
+        font-size: 1.25rem;
+        line-height: 1.6;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 4rem;
+        max-width: 1200px;
+        margin: 0 auto 8rem;
+        padding: 0 2rem;
+    }
+
+    .team-member {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        min-width: 0; /* Prevents grid layout blowout */
+    }
+
+    .team-member img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 24px;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s ease;
+        display: block;
+    }
+
+    .team-member:hover img {
+        transform: translateY(-5px);
+    }
+
+    .member-info {
+        width: 100%;
+        text-align: center;
+        padding: 0 1rem;
+    }
+
+    .member-info h3 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 0.75rem;
+    }
+
+    .member-info .role {
+        display: inline-block;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        background: rgba(73, 136, 196, 0.08);
+        padding: 0.6rem 1.25rem;
+        border-radius: 50px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2.5rem;
+        }
+    }
+</style>

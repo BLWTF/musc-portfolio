@@ -1,0 +1,154 @@
+---
+const clients = [
+    {
+        name: "African Development Bank",
+        logo: "/clients/African_Development_Bank_AfDB_logo.jpg",
+    },
+    { name: "USAID", logo: "/clients/usaid.png" },
+    { name: "Waterboard", logo: "/clients/waterboard.png" },
+];
+
+/* 
+   We duplicate the clients array to ensure we have enough items to fill the screen width comfortably.
+   Then we will duplicate this Entire Set in the HTML to create the seamless loop.
+   3 items is very small, so let's make the base set 6 items (3 duplicated once).
+*/
+const carouselClients = [...clients, ...clients, ...clients, ...clients];
+---
+
+<div class="clients-section">
+    <h3>Trusted By</h3>
+    <div class="carousel-container">
+        <!-- 
+           We use two identical sets of the content to create the seamless loop.
+           The animation moves the track to the left by 50% (the width of one set),
+           then instantly snaps back to 0. Since the second set is identical to the first,
+           the snap is invisible.
+        -->
+        <div class="carousel-track">
+            {/* Set 1 */}
+            <div class="carousel-items">
+                {
+                    carouselClients.map((client) => (
+                        <div class="client-logo">
+                            <img
+                                src={client.logo}
+                                alt={`${client.name} logo`}
+                            />
+                        </div>
+                    ))
+                }
+            </div>
+            {/* Set 2 (Duplicate) */}
+            <div class="carousel-items" aria-hidden="true">
+                {
+                    carouselClients.map((client) => (
+                        <div class="client-logo">
+                            <img
+                                src={client.logo}
+                                alt={`${client.name} logo`}
+                            />
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .clients-section {
+        margin-top: 4rem;
+        text-align: center;
+        width: 100%;
+        overflow: hidden; /* Prevent horizontal scrollbar on page */
+    }
+
+    .clients-section h3 {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 3rem;
+        font-weight: 600;
+        opacity: 0.8;
+    }
+
+    .carousel-container {
+        width: 100%;
+        position: relative;
+        /* Masks for fading edges */
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 15%,
+            black 85%,
+            transparent
+        );
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 15%,
+            black 85%,
+            transparent
+        );
+    }
+
+    .carousel-track {
+        display: flex;
+        width: fit-content;
+        animation: scroll 40s linear infinite;
+    }
+
+    .carousel-items {
+        display: flex;
+        gap: 5rem;
+        padding-right: 5rem; /* Gap between the two sets to match internal gap */
+        flex-shrink: 0;
+    }
+
+    .client-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 180px;
+        height: 100px;
+    }
+
+    .client-logo img {
+        max-width: 100%;
+        max-height: 80px;
+        object-fit: contain;
+        filter: grayscale(100%) opacity(0.6);
+        transition: all 0.4s ease;
+    }
+
+    .client-logo img:hover {
+        filter: grayscale(0%) opacity(1);
+        transform: scale(1.1);
+    }
+
+    @keyframes scroll {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* Pause animation on hover for better UX */
+    .carousel-track:hover {
+        animation-play-state: paused;
+    }
+
+    @media (max-width: 768px) {
+        .carousel-items {
+            gap: 3rem;
+            padding-right: 3rem;
+        }
+        .client-logo {
+            width: 120px;
+        }
+    }
+</style>
