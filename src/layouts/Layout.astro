@@ -25,14 +25,11 @@ const {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
             rel="stylesheet"
         />
     </head>
     <body>
-        <div class="background-glob"></div>
-        <div class="background-glob-2"></div>
-
         <Header />
 
         <main>
@@ -43,17 +40,21 @@ const {
 
         <style is:global>
             :root {
-                --bg-light: #f4faff;
+                --bg-light: #f5f5f7;
                 --bg-white: #ffffff;
-                --primary: #1c4d8d;
-                --primary-hover: #0f2854;
+                --primary: #3b5fe5;
+                --primary-dark: #2a47b8;
+                --primary-hover: #2742a8;
                 --accent: #4988c4;
-                --highlight: #f6ede1;
-                --text-main: #0f2854;
-                --text-muted: #4988c4;
-                --font-family: "Roboto", system-ui, sans-serif;
-                --card-shadow: 0 10px 30px -5px rgba(15, 40, 84, 0.08);
-                --card-hover-shadow: 0 20px 40px -5px rgba(15, 40, 84, 0.15);
+                --text-main: #1a1a2e;
+                --text-body: #4a4a5a;
+                --text-muted: #6b7280;
+                --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+                --font-serif: "DM Serif Display", Georgia, serif;
+                --card-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+                --card-hover-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+                --max-width: 1200px;
+                --section-padding: 6rem 2rem;
             }
 
             * {
@@ -64,10 +65,12 @@ const {
 
             html {
                 scroll-behavior: smooth;
-                font-family: var(--font-family);
+                font-family: var(--font-sans);
                 background-color: var(--bg-light);
                 color: var(--text-main);
                 overflow-x: hidden;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
             }
 
             body {
@@ -78,113 +81,61 @@ const {
             }
 
             main {
-                flex: 1; /* Ensures footer stays at bottom */
+                flex: 1;
             }
 
-            /* Background Effects */
-            .background-glob {
-                position: fixed;
-                top: -10%;
-                right: -10%;
-                width: 60vw;
-                height: 60vw;
-                background: radial-gradient(
-                    circle,
-                    rgba(73, 136, 196, 0.15) 0%,
-                    rgba(244, 250, 255, 0) 70%
-                );
-                pointer-events: none;
-                z-index: -1;
-                border-radius: 50%;
-                animation: float 25s ease-in-out infinite;
-            }
-
-            .background-glob-2 {
-                position: fixed;
-                bottom: -10%;
-                left: -10%;
-                width: 50vw;
-                height: 50vw;
-                background: radial-gradient(
-                    circle,
-                    rgba(189, 232, 245, 0.4) 0%,
-                    rgba(244, 250, 255, 0) 70%
-                );
-                pointer-events: none;
-                z-index: -1;
-                border-radius: 50%;
-                animation: float-reverse 30s ease-in-out infinite;
-            }
-
-            @keyframes float {
-                0% {
-                    transform: translate(0, 0);
-                }
-                50% {
-                    transform: translate(-50px, 50px);
-                }
-                100% {
-                    transform: translate(0, 0);
-                }
-            }
-
-            @keyframes float-reverse {
-                0% {
-                    transform: translate(0, 0);
-                }
-                50% {
-                    transform: translate(30px, -30px);
-                }
-                100% {
-                    transform: translate(0, 0);
-                }
+            img {
+                max-width: 100%;
+                height: auto;
             }
 
             /* Shared Buttons */
             .cta-button {
-                background: linear-gradient(
-                    135deg,
-                    var(--primary),
-                    var(--accent)
-                );
+                background: var(--primary);
                 color: white;
-                padding: 0.8rem 1.75rem;
-                border-radius: 50px;
+                padding: 0.85rem 2rem;
+                border-radius: 8px;
                 text-decoration: none;
-                font-weight: 700;
-                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                display: inline-block;
-                box-shadow: 0 4px 15px rgba(28, 77, 141, 0.25);
+                font-weight: 600;
+                font-size: 0.95rem;
+                transition: all 0.25s ease;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
                 border: none;
                 cursor: pointer;
             }
 
             .cta-button:hover {
-                transform: translateY(-3px) scale(1.02);
-                box-shadow: 0 8px 25px rgba(73, 136, 196, 0.35);
+                background: var(--primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(59, 95, 229, 0.3);
             }
 
             .cta-button.small {
                 padding: 0.6rem 1.4rem;
-                font-size: 0.95rem;
+                font-size: 0.9rem;
             }
 
             .secondary-button {
                 background: var(--bg-white);
-                border: 2px solid rgba(28, 77, 141, 0.15);
-                color: var(--primary);
-                padding: 0.75rem 1.6rem;
-                border-radius: 50px;
+                border: 1.5px solid #d1d5db;
+                color: var(--text-main);
+                padding: 0.85rem 2rem;
+                border-radius: 8px;
                 text-decoration: none;
-                font-weight: 700;
-                transition: all 0.3s;
-                display: inline-block;
+                font-weight: 600;
+                font-size: 0.95rem;
+                transition: all 0.25s ease;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
             }
 
             .secondary-button:hover {
                 border-color: var(--primary);
-                background: rgba(28, 77, 141, 0.05);
-                transform: translateY(-3px);
+                color: var(--primary);
+                transform: translateY(-2px);
             }
 
             /* Shared Typography */
@@ -197,6 +148,25 @@ const {
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 display: inline-block;
+            }
+
+            .italic-text {
+                font-family: var(--font-serif);
+                font-style: italic;
+            }
+
+            /* Section heading style */
+            .section-title {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: var(--text-main);
+                text-align: center;
+                margin-bottom: 3.5rem;
+                line-height: 1.3;
+            }
+
+            .section-title .italic-text {
+                font-size: inherit;
             }
         </style>
     </body>

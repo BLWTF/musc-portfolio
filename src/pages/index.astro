@@ -4,68 +4,471 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 ---
 
 <Layout title="MUSCom Limited | Software Development Excellence">
+	<!-- HERO SECTION -->
 	<section class="hero">
-		<div class="hero-content">
-			<h1>
-				Building the <span class="gradient-text">Future</span> with Code
-			</h1>
-			<p>
-				MUSCom Limited delivers premium software engineering solutions.
-				We turn complex problems into elegant, scalable reality.
-			</p>
-			<div class="hero-actions">
-				<a href="#contact" class="cta-button">Start Your Project</a>
-				<a href="#services" class="secondary-button">Explore Services</a
-				>
+		<div class="hero-inner">
+			<div class="hero-text">
+				<h1>
+					We make software for <span class="italic-text"
+						>Enterprise, Data & AI</span
+					>
+				</h1>
+				<p>
+					Your trusted Software Development Partner. Consist of
+					amazing software engineers.
+				</p>
+				<div class="hero-actions">
+					<a href="#contact" class="cta-button">Get Started</a>
+					<a href="#services" class="secondary-button">Our Services</a
+					>
+				</div>
+			</div>
+			<div class="hero-image">
+				<img
+					src="/musc-logo.png"
+					alt="Team collaborating on software development"
+				/>
 			</div>
 		</div>
 	</section>
 
-	<section id="services" class="services">
-		<div class="section-header">
-			<h2>Our Expertise</h2>
-			<p>Comprehensive technical solutions for modern businesses.</p>
+	<!-- STATS SECTION -->
+	<section class="stats-section">
+		<div class="stats-inner">
+			<div class="stats-text">
+				<h2>
+					Build a <span class="italic-text">better business</span> with
+					a superior custom software
+				</h2>
+				<p>
+					A pool of specialized developers are ready to help you
+					materialize your technology product ideas
+				</p>
+			</div>
+			<!-- <div class="stats-number">
+				<span class="big-number">41</span>
+				<span class="stats-label"
+					>Researchers,<br />Engineers &<br />Managers</span
+				>
+			</div> -->
 		</div>
+	</section>
+
+	<!-- PRODUCTS SECTION -->
+	<!-- <section id="products" class="products">
+		<h2 class="section-title">
+			Products We Build with Passion<br />and Purpose
+		</h2>
+
+		<div class="product-card product-blue">
+			<div class="product-text">
+				<h3>
+					AI-Enhanced <span class="italic-text"
+						>Accounting Software:</span
+					> Empowering Financial Efficiency and Security
+				</h3>
+				<span class="product-name">AnchorBooks</span>
+				<div class="product-actions">
+					<a href="#" class="cta-button">View Details</a>
+					<a href="#" class="secondary-button secondary-white"
+						>Visit Website ↗</a
+					>
+				</div>
+			</div>
+			<div class="product-image">
+				<img
+					src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
+					alt="Accounting dashboard interface"
+				/>
+			</div>
+		</div>
+
+		<div class="product-card product-green">
+			<div class="product-text">
+				<h3>
+					Your Personal Investment <span class="italic-text"
+						>Advisor Finx:</span
+					>
+					Navigate Financial Markets with Confidence
+				</h3>
+				<span class="product-name">Finx Advisor</span>
+				<div class="product-actions">
+					<a href="#" class="cta-button cta-dark">View Details</a>
+					<a href="#" class="secondary-button secondary-white"
+						>Visit Website ↗</a
+					>
+				</div>
+			</div>
+			<div class="product-image">
+				<img
+					src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop"
+					alt="Financial advisor app interface"
+				/>
+			</div>
+		</div>
+
+		<div class="product-card product-red">
+			<div class="product-text">
+				<h3>
+					Unlocking Your Path to Error-Free Writing: <span
+						class="italic-text">Grammar Correction Tools</span
+					>
+				</h3>
+				<span class="product-name">GrammarAI</span>
+				<div class="product-actions">
+					<a href="#" class="cta-button cta-dark">View Details</a>
+					<a href="#" class="secondary-button secondary-white"
+						>Visit Website ↗</a
+					>
+				</div>
+			</div>
+			<div class="product-image">
+				<img
+					src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?w=600&h=400&fit=crop"
+					alt="Grammar correction tool interface"
+				/>
+			</div>
+		</div>
+	</section> -->
+
+	<!-- SERVICES SECTION -->
+	<section id="services" class="services">
+		<h2 class="section-title">
+			Our <span class="italic-text">Services</span>
+		</h2>
+
 		<div class="services-grid">
-			<div class="card">
-				<div class="icon">💻</div>
-				<h3>Web Development</h3>
+			<div class="service-card">
+				<h4>AI Services</h4>
+				<p>
+					We deliver AI-powered solutions including intelligent
+					automation, natural language processing, computer vision,
+					and generative AI to transform your business operations.
+				</p>
+				<a href="#contact" class="service-link">Let's Talk</a>
+				<div class="service-icon">
+					<svg
+						viewBox="0 0 64 64"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect
+							x="8"
+							y="40"
+							width="8"
+							height="20"
+							rx="2"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<rect
+							x="20"
+							y="28"
+							width="8"
+							height="32"
+							rx="2"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<rect
+							x="32"
+							y="16"
+							width="8"
+							height="44"
+							rx="2"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<rect
+							x="44"
+							y="4"
+							width="8"
+							height="56"
+							rx="2"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<path
+							d="M10 36L24 22L36 28L50 8"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+					</svg>
+				</div>
+			</div>
+
+			<!-- <div class="service-card">
+				<h4>Blockchain</h4>
+				<p>
+					We focus on decentralized application development, smart
+					contract engineering, and blockchain integration to build
+					secure and transparent digital solutions.
+				</p>
+				<a href="#contact" class="service-link">Let's Talk</a>
+				<div class="service-icon">
+					<svg
+						viewBox="0 0 64 64"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect
+							x="24"
+							y="8"
+							width="16"
+							height="16"
+							rx="3"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<rect
+							x="8"
+							y="40"
+							width="16"
+							height="16"
+							rx="3"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<rect
+							x="40"
+							y="40"
+							width="16"
+							height="16"
+							rx="3"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<line
+							x1="32"
+							y1="24"
+							x2="16"
+							y2="40"
+							stroke="currentColor"
+							stroke-width="2"></line>
+						<line
+							x1="32"
+							y1="24"
+							x2="48"
+							y2="40"
+							stroke="currentColor"
+							stroke-width="2"></line>
+						<line
+							x1="24"
+							y1="48"
+							x2="40"
+							y2="48"
+							stroke="currentColor"
+							stroke-width="2"></line>
+					</svg>
+				</div>
+			</div> -->
+
+			<div class="service-card">
+				<h4>Fintech Solutions</h4>
+				<p>
+					We build secure financial technology solutions including
+					payment gateways, digital wallets, and regulatory compliance
+					tools for modern financial institutions.
+				</p>
+				<a href="#contact" class="service-link">Let's Talk</a>
+				<div class="service-icon">
+					<svg
+						viewBox="0 0 64 64"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<circle
+							cx="32"
+							cy="32"
+							r="26"
+							stroke="currentColor"
+							stroke-width="2"></circle>
+						<circle
+							cx="32"
+							cy="32"
+							r="18"
+							stroke="currentColor"
+							stroke-width="2"></circle>
+						<path
+							d="M32 18v4M32 42v4M18 32h4M42 32h4"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+						<text
+							x="26"
+							y="37"
+							font-size="16"
+							font-weight="bold"
+							fill="currentColor">$</text
+						>
+					</svg>
+				</div>
+			</div>
+
+			<div class="service-card">
+				<h4>Web Development</h4>
 				<p>
 					High-performance web applications built with modern
-					frameworks like React, Astro, and Next.js.
+					frameworks like React, Astro, and Next.js. We deliver
+					scalable and engaging digital experiences.
 				</p>
+				<a href="#contact" class="service-link">Let's Talk</a>
+				<div class="service-icon">
+					<svg
+						viewBox="0 0 64 64"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect
+							x="6"
+							y="12"
+							width="52"
+							height="36"
+							rx="4"
+							stroke="currentColor"
+							stroke-width="2"></rect>
+						<line
+							x1="6"
+							y1="22"
+							x2="58"
+							y2="22"
+							stroke="currentColor"
+							stroke-width="2"></line>
+						<circle cx="12" cy="17" r="2" fill="currentColor"
+						></circle>
+						<circle cx="18" cy="17" r="2" fill="currentColor"
+						></circle>
+						<circle cx="24" cy="17" r="2" fill="currentColor"
+						></circle>
+						<path
+							d="M24 34L18 38L24 42"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"></path>
+						<path
+							d="M40 34L46 38L40 42"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"></path>
+						<line
+							x1="30"
+							y1="44"
+							x2="34"
+							y2="32"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></line>
+						<line
+							x1="24"
+							y1="56"
+							x2="40"
+							y2="56"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></line>
+						<line
+							x1="32"
+							y1="48"
+							x2="32"
+							y2="56"
+							stroke="currentColor"
+							stroke-width="2"></line>
+					</svg>
+				</div>
 			</div>
-			<div class="card">
-				<div class="icon">📱</div>
-				<h3>Mobile Solutions</h3>
+
+			<div class="service-card">
+				<h4>IOT & Automation</h4>
 				<p>
-					Native and cross-platform mobile apps that provide seamless
-					user experiences.
+					We design and implement IoT ecosystems and automation
+					solutions that connect devices, collect data, and drive
+					intelligent decision-making across industries.
 				</p>
+				<a href="#contact" class="service-link">Let's Talk</a>
+				<div class="service-icon">
+					<svg
+						viewBox="0 0 64 64"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<circle
+							cx="32"
+							cy="32"
+							r="6"
+							stroke="currentColor"
+							stroke-width="2"></circle>
+						<path
+							d="M20 20a17 17 0 0 1 24 0"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+						<path
+							d="M14 14a26 26 0 0 1 36 0"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+						<path
+							d="M44 44a17 17 0 0 1-24 0"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+						<path
+							d="M50 50a26 26 0 0 1-36 0"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+						<circle cx="32" cy="32" r="3" fill="currentColor"
+						></circle>
+					</svg>
+				</div>
 			</div>
-			<div class="card">
-				<div class="icon">☁️</div>
-				<h3>Cloud Infrastructure</h3>
+
+			<div class="service-card">
+				<h4>Cloud Infrastructure</h4>
 				<p>
 					Scalable cloud architectures on AWS and Azure to ensure your
-					software never sleeps.
+					software never sleeps. We optimize performance, cost, and
+					reliability for your workloads.
 				</p>
+				<a href="#contact" class="service-link">Let's Talk</a>
+				<div class="service-icon">
+					<svg
+						viewBox="0 0 64 64"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M16 40a12 12 0 0 1 .7-24A16 16 0 0 1 48 20a10 10 0 0 1 2 20H16z"
+							stroke="currentColor"
+							stroke-width="2"></path>
+						<path
+							d="M24 48h16M28 54h8"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"></path>
+						<circle
+							cx="32"
+							cy="32"
+							r="4"
+							stroke="currentColor"
+							stroke-width="2"></circle>
+						<path
+							d="M32 28v-6M32 36v6M28 32h-6M36 32h6"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"></path>
+					</svg>
+				</div>
 			</div>
-			<div class="card">
-				<div class="icon">⚙️</div>
-				<h3>System Consult</h3>
-				<p>
-					Expert architectural advice to optimize your existing
-					systems and workflows.
-				</p>
-			</div>
+		</div>
+
+		<div class="services-cta">
+			<a href="#contact" class="secondary-button">Learn More</a>
 		</div>
 	</section>
 
+	<!-- ABOUT SECTION -->
 	<section id="about" class="about">
 		<div class="about-container">
 			<div class="about-text">
-				<h2>About MUSCom</h2>
+				<h2 class="section-title">
+					About <span class="italic-text">MUSCom</span>
+				</h2>
 				<p>
 					We are a team of dedicated software craftsmen committed to
 					quality. At MUSCom Limited, we don't just write code; we
@@ -77,10 +480,10 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 					partner with clients to deliver software that drives real
 					business value.
 				</p>
-				<a href="/team" class="secondary-button">Meet the Team</a>
+				<a href="/team" class="secondary-button">Meet the Team →</a>
 			</div>
 
-			<div class="about-stats">
+			<!-- <div class="about-stats">
 				<div class="stat-item">
 					<span class="stat-number">50+</span>
 					<span class="stat-label">Projects Delivered</span>
@@ -89,15 +492,16 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 					<span class="stat-number">100%</span>
 					<span class="stat-label">Client Satisfaction</span>
 				</div>
-			</div>
+			</div> -->
 
 			<ClientsCarousel />
 		</div>
 	</section>
 
+	<!-- CONTACT SECTION -->
 	<section id="contact" class="contact">
 		<div class="contact-box">
-			<h2>Ready to Innovate?</h2>
+			<h2>Ready to <span class="italic-text">Innovate?</span></h2>
 			<p>
 				Let's discuss how MUSCom Limited can accelerate your digital
 				roadmap.
@@ -109,117 +513,296 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 </Layout>
 
 <style>
-	/* Hero */
+	/* ============================================
+	   HERO SECTION
+	   ============================================ */
 	.hero {
-		padding: 14rem 2rem 8rem;
-		text-align: center;
-		max-width: 1200px;
+		padding: 8rem 2rem 4rem;
+		max-width: var(--max-width);
 		margin: 0 auto;
 	}
 
-	.hero h1 {
-		font-size: clamp(3.5rem, 7vw, 5.5rem);
-		line-height: 1.1;
-		margin-bottom: 1.5rem;
-		font-weight: 800;
-		color: var(--text-main);
-		letter-spacing: -0.03em;
+	.hero-inner {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+		align-items: center;
 	}
 
-	/* Gradient Text reused logic defined in Layout/Global but unique here if specific tweak needed. 
-       However, layout css is global. We don't need to redefine .gradient-text if it's in global css in Layout.
-       Let's check Layout. It has .gradient-text.
-    */
+	.hero-text h1 {
+		font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+		line-height: 1.15;
+		margin-bottom: 1.25rem;
+		font-weight: 700;
+		color: var(--text-main);
+		letter-spacing: -0.02em;
+	}
 
-	.hero p {
-		color: var(--text-muted);
-		font-size: 1.35rem;
-		max-width: 650px;
-		margin: 0 auto 3rem;
+	.hero-text p {
+		color: var(--text-body);
+		font-size: 1.05rem;
+		max-width: 420px;
+		margin-bottom: 2rem;
 		line-height: 1.6;
-		font-weight: 500;
 	}
 
 	.hero-actions {
 		display: flex;
-		gap: 1.25rem;
-		justify-content: center;
+		gap: 1rem;
 	}
 
-	/* Services */
-	.services {
-		padding: 8rem 2rem;
-		max-width: 1200px;
+	.hero-image {
+		display: flex;
+		justify-content: flex-end;
+	}
+
+	.hero-image img {
+		width: 100%;
+		max-width: 520px;
+		border-radius: 20px;
+		object-fit: cover;
+		aspect-ratio: 3 / 2;
+	}
+
+	/* ============================================
+	   STATS SECTION
+	   ============================================ */
+	.stats-section {
+		padding: 0 2rem 4rem;
+		max-width: var(--max-width);
 		margin: 0 auto;
 	}
 
-	.section-header {
-		text-align: center;
-		margin-bottom: 5rem;
+	.stats-inner {
+		background: var(--bg-white);
+		border-radius: 20px;
+		padding: 3.5rem 4rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 3rem;
+		border: 1px solid rgba(0, 0, 0, 0.06);
 	}
 
-	.section-header h2 {
-		font-size: 3rem;
+	.stats-text {
+		max-width: 480px;
+	}
+
+	.stats-text h2 {
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.35;
 		margin-bottom: 1rem;
-		font-weight: 800;
 		color: var(--text-main);
 	}
 
-	.section-header p {
-		color: var(--text-muted);
-		font-size: 1.2rem;
+	.stats-text p {
+		color: var(--text-body);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.stats-number {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.big-number {
+		font-size: 5.5rem;
+		font-weight: 800;
+		color: var(--text-main);
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
+
+	.stats-label {
+		font-size: 0.85rem;
+		color: var(--text-body);
+		line-height: 1.4;
+		font-weight: 500;
+	}
+
+	/* ============================================
+	   PRODUCTS SECTION
+	   ============================================ */
+	.products {
+		padding: var(--section-padding);
+		max-width: var(--max-width);
+		margin: 0 auto;
+	}
+
+	.product-card {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr;
+		border-radius: 20px;
+		overflow: hidden;
+		margin-bottom: 2rem;
+		min-height: 320px;
+	}
+
+	.product-text {
+		padding: 3rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		color: white;
+	}
+
+	.product-text h3 {
+		font-size: 1.5rem;
+		font-weight: 700;
+		line-height: 1.35;
+		margin-bottom: 1rem;
+	}
+
+	.product-name {
+		font-weight: 700;
+		font-size: 0.95rem;
+		margin-bottom: 2rem;
+		opacity: 0.9;
+	}
+
+	.product-actions {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	.product-actions .cta-button {
+		background: var(--text-main);
+		color: white;
+	}
+
+	.product-actions .cta-button:hover {
+		background: #333;
+	}
+
+	.product-actions .cta-dark {
+		background: rgba(0, 0, 0, 0.5);
+	}
+
+	.product-actions .secondary-white {
+		background: transparent;
+		color: white;
+		border-color: rgba(255, 255, 255, 0.4);
+	}
+
+	.product-actions .secondary-white:hover {
+		border-color: white;
+		color: white;
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.product-image {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.product-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* Product color variants */
+	.product-blue {
+		background: var(--primary);
+	}
+
+	.product-green {
+		background: #0e7e62;
+	}
+
+	.product-red {
+		background: #b91c3c;
+	}
+
+	/* ============================================
+	   SERVICES SECTION
+	   ============================================ */
+	.services {
+		padding: var(--section-padding);
+		max-width: var(--max-width);
+		margin: 0 auto;
 	}
 
 	.services-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 2.5rem;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.25rem;
 	}
 
-	.card {
+	.service-card {
 		background: var(--bg-white);
-		padding: 2.5rem;
-		border-radius: 24px;
-		transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-		box-shadow: var(--card-shadow);
-		border: 1px solid rgba(0, 0, 0, 0.03);
+		border: 1px solid rgba(0, 0, 0, 0.06);
+		border-radius: 16px;
+		padding: 2rem;
+		position: relative;
+		transition: all 0.3s ease;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
 	}
 
-	.card:hover {
-		transform: translateY(-10px);
+	.service-card:hover {
+		transform: translateY(-4px);
 		box-shadow: var(--card-hover-shadow);
 	}
 
-	.card .icon {
-		font-size: 3rem;
-		margin-bottom: 1.5rem;
-		display: inline-block;
-		padding: 1rem;
-		background: linear-gradient(
-			135deg,
-			rgba(28, 77, 141, 0.1),
-			rgba(189, 232, 245, 0.3)
-		);
-		border-radius: 20px;
-	}
-
-	.card h3 {
-		font-size: 1.5rem;
-		margin-bottom: 1rem;
+	.service-card h4 {
+		font-size: 1.1rem;
 		font-weight: 700;
 		color: var(--text-main);
+		margin-bottom: 0.75rem;
 	}
 
-	.card p {
-		color: var(--text-muted);
-		line-height: 1.7;
-		font-size: 1.05rem;
+	.service-card p {
+		color: var(--text-body);
+		font-size: 0.88rem;
+		line-height: 1.65;
+		margin-bottom: 1.5rem;
+		flex: 1;
 	}
 
-	/* About */
+	.service-link {
+		color: var(--primary);
+		font-weight: 600;
+		font-size: 0.9rem;
+		text-decoration: none;
+		transition: all 0.2s;
+	}
+
+	.service-link:hover {
+		text-decoration: underline;
+	}
+
+	.service-icon {
+		position: absolute;
+		bottom: 1rem;
+		right: 1rem;
+		width: 64px;
+		height: 64px;
+		color: var(--primary);
+		opacity: 0.25;
+	}
+
+	.service-icon svg {
+		width: 100%;
+		height: 100%;
+	}
+
+	.services-cta {
+		text-align: center;
+		margin-top: 3rem;
+	}
+
+	/* ============================================
+	   ABOUT SECTION
+	   ============================================ */
 	.about {
-		padding: 8rem 2rem;
-		background: #ffffff;
+		padding: var(--section-padding);
+		background: var(--bg-white);
 		position: relative;
 	}
 
@@ -229,16 +812,20 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 		top: 0;
 		left: 0;
 		right: 0;
-		height: 100px;
-		background: linear-gradient(to bottom, var(--bg-light), #ffffff);
+		height: 80px;
+		background: linear-gradient(
+			to bottom,
+			var(--bg-light),
+			var(--bg-white)
+		);
 	}
 
 	.about-container {
-		max-width: 1200px;
+		max-width: var(--max-width);
 		margin: 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: 4rem;
+		gap: 3rem;
 		align-items: center;
 		text-align: center;
 		position: relative;
@@ -246,17 +833,15 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 	}
 
 	.about-text h2 {
-		font-size: 3rem;
 		margin-bottom: 1.5rem;
-		font-weight: 800;
 	}
 
 	.about-text p {
-		color: var(--text-muted);
-		line-height: 1.9;
-		font-size: 1.2rem;
-		max-width: 800px;
-		margin: 0 auto 1.5rem;
+		color: var(--text-body);
+		line-height: 1.8;
+		font-size: 1.05rem;
+		max-width: 700px;
+		margin: 0 auto 1.25rem;
 	}
 
 	.about-stats {
@@ -272,73 +857,128 @@ import ClientsCarousel from "../components/ClientsCarousel.astro";
 	}
 
 	.stat-number {
-		font-size: 3.5rem;
+		font-size: 3rem;
 		font-weight: 800;
-		background: linear-gradient(135deg, var(--primary), var(--accent));
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
+		color: var(--primary);
 	}
 
 	.stat-label {
 		color: var(--text-muted);
 		font-weight: 600;
-		font-size: 1.1rem;
-		letter-spacing: 0.05em;
+		font-size: 0.95rem;
+		letter-spacing: 0.03em;
 		text-transform: uppercase;
 	}
 
-	/* Contact */
+	/* ============================================
+	   CONTACT SECTION
+	   ============================================ */
 	.contact {
-		padding: 8rem 2rem;
+		padding: var(--section-padding);
 		text-align: center;
 	}
 
 	.contact-box {
-		max-width: 900px;
+		max-width: 800px;
 		margin: 0 auto;
-		background: linear-gradient(
-			135deg,
-			rgba(28, 77, 141, 0.05),
-			rgba(189, 232, 245, 0.15)
-		);
-		border: 1px solid rgba(28, 77, 141, 0.1);
+		background: var(--bg-white);
+		border: 1px solid rgba(0, 0, 0, 0.06);
 		padding: 5rem 2rem;
-		border-radius: 32px;
-		position: relative;
-		overflow: hidden;
+		border-radius: 24px;
 	}
 
 	.contact h2 {
-		font-size: 2.8rem;
+		font-size: 2.5rem;
 		margin-bottom: 1rem;
-		font-weight: 800;
-		position: relative;
-		z-index: 1;
+		font-weight: 700;
 	}
 
 	.contact p {
-		color: var(--text-muted);
-		margin-bottom: 2.5rem;
-		font-size: 1.3rem;
-		position: relative;
-		z-index: 1;
+		color: var(--text-body);
+		margin-bottom: 2rem;
+		font-size: 1.15rem;
 	}
 
 	.contact-box .cta-button {
-		position: relative;
-		z-index: 1;
-		font-size: 1.2rem;
+		font-size: 1.1rem;
 		padding: 1rem 2.5rem;
 	}
 
-	/* Responsive */
+	/* ============================================
+	   RESPONSIVE
+	   ============================================ */
+	@media (max-width: 900px) {
+		.hero-inner {
+			grid-template-columns: 1fr;
+			text-align: center;
+		}
+
+		.hero-text p {
+			max-width: 100%;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		.hero-actions {
+			justify-content: center;
+		}
+
+		.hero-image {
+			justify-content: center;
+		}
+
+		.hero-image img {
+			max-width: 100%;
+		}
+
+		.stats-inner {
+			flex-direction: column;
+			text-align: center;
+			padding: 2.5rem;
+		}
+
+		.stats-number {
+			justify-content: center;
+		}
+
+		.product-card {
+			grid-template-columns: 1fr;
+		}
+
+		.product-image {
+			min-height: 220px;
+		}
+
+		.services-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
 	@media (max-width: 768px) {
-		.hero h1 {
-			font-size: 2.5rem;
+		.hero {
+			padding: 7rem 1.5rem 3rem;
+		}
+
+		.hero-text h1 {
+			font-size: 2.2rem;
 		}
 
 		.about-stats {
-			gap: 2rem;
+			gap: 2.5rem;
+		}
+
+		.product-text {
+			padding: 2rem;
+		}
+
+		.product-text h3 {
+			font-size: 1.25rem;
+		}
+	}
+
+	@media (min-width: 901px) and (max-width: 1100px) {
+		.services-grid {
+			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 </style>

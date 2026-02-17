@@ -1,139 +1,246 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const team = [
+    {
+        name: "Adegbemile Adesina",
+        role: "Founder, CEO, Engineer",
+        image: "/team/adegbemile-adesina-musc.png",
+        bio: "Visionary leader with deep expertise in software engineering and business strategy. Drives the technical direction and growth of MUSCom.",
+    },
+    {
+        name: "Dawodu Oladotun",
+        role: "Engineer, Project Manager",
+        image: "/team/dawodu-oladotun-musc.png",
+        bio: "Experienced project manager and engineer who ensures every project is delivered on time with exceptional quality.",
+    },
+    {
+        name: "Adegbemile Bolu",
+        role: "Engineer, Software",
+        image: "/team/adegbemile-bolu-musc.png",
+        bio: "Skilled software engineer passionate about building scalable applications and elegant user experiences.",
+    },
+];
 ---
 
 <Layout
     title="Our Team | MUSCom Limited"
     description="Meet the team behind MUSCom Limited - Premium Software Development"
 >
+    <!-- PAGE HEADER -->
     <section class="page-header">
-        <h1>Meet the <span class="gradient-text">Experts</span></h1>
+        <span class="page-label">Our Team</span>
+        <h1>Meet the <span class="italic-text">Experts</span></h1>
         <p>The visionary minds driving innovation at MUSCom Limited.</p>
     </section>
 
-    <section class="team-grid">
-        <div class="team-member">
-            <img
-                src="/team/adegbemile-adesina-musc.png"
-                alt="Adegbemile Adesina"
-            />
-            <div class="member-info">
-                <h3>Adegbemile Adesina</h3>
-                <span class="role">Founder, CEO, Engineer</span>
-            </div>
+    <!-- TEAM GRID -->
+    <section class="team-section">
+        <div class="team-grid">
+            {
+                team.map((member) => (
+                    <div class="team-card">
+                        <div class="card-image">
+                            <img src={member.image} alt={member.name} />
+                        </div>
+                        <div class="card-body">
+                            <h3>{member.name}</h3>
+                            <span class="role">{member.role}</span>
+                            <p>{member.bio}</p>
+                        </div>
+                    </div>
+                ))
+            }
         </div>
+    </section>
 
-        <div class="team-member">
-            <img src="/team/dawodu-oladotun-musc.png" alt="Dawodu Oladotun" />
-            <div class="member-info">
-                <h3>Dawodu Oladotun</h3>
-                <span class="role">Engineer, Project Manager</span>
-            </div>
-        </div>
-
-        <div class="team-member">
-            <img src="/team/adegbemile-bolu-musc.png" alt="Adegbemile Bolu" />
-            <div class="member-info">
-                <h3>Adegbemile Bolu</h3>
-                <span class="role">Engineer, Software</span>
-            </div>
+    <!-- CTA SECTION -->
+    <section class="team-cta">
+        <div class="cta-box">
+            <h2>Want to <span class="italic-text">join</span> our team?</h2>
+            <p>
+                We're always looking for talented engineers to build the future
+                with us.
+            </p>
+            <a href="/#contact" class="cta-button">Get in Touch</a>
         </div>
     </section>
 </Layout>
 
 <style>
-    /* Page Specific Styles */
-    section {
-        /* Reset padding handling since layout handles main padding generally, 
-           but these specific sections needed specific top padding in the original.
-           The original generic "main" had padding-top: 80px.
-           The Layout "main" doesn't strictly have it, but the header is fixed.
-           The valid "page-header" has padding 6rem which covers the fixed header overlap.
-        */
-    }
-
+    /* ============================================
+       PAGE HEADER
+       ============================================ */
     .page-header {
-        padding: 6rem 2rem 4rem;
+        padding: 8rem 2rem 3rem;
         text-align: center;
-        max-width: 800px;
+        max-width: 700px;
         margin: 0 auto;
     }
 
-    .page-header h1 {
-        font-size: clamp(3rem, 5vw, 4rem);
-        margin-bottom: 1.5rem;
-        font-weight: 800;
-        color: var(--text-main);
+    .page-label {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+        background: rgba(59, 95, 229, 0.08);
+        padding: 0.4rem 1rem;
+        border-radius: 6px;
     }
 
-    /* .gradient-text is provided by Layout global style */
+    .page-header h1 {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        margin-bottom: 1rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.15;
+    }
 
     .page-header p {
-        color: var(--text-muted);
-        font-size: 1.25rem;
+        color: var(--text-body);
+        font-size: 1.1rem;
         line-height: 1.6;
+    }
+
+    /* ============================================
+       TEAM GRID
+       ============================================ */
+    .team-section {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 2rem 2rem 6rem;
     }
 
     .team-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 4rem;
-        max-width: 1200px;
-        margin: 0 auto 8rem;
-        padding: 0 2rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
     }
 
-    .team-member {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
+    .team-card {
+        background: var(--bg-white);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.35s ease;
+    }
+
+    .team-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .card-image {
         width: 100%;
-        min-width: 0; /* Prevents grid layout blowout */
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        background: var(--bg-light);
     }
 
-    .team-member img {
+    .card-image img {
         width: 100%;
-        max-width: 100%;
-        height: auto;
-        border-radius: 24px;
-        margin-bottom: 2rem;
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
-        transition: transform 0.4s ease;
-        display: block;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 0.5s ease;
     }
 
-    .team-member:hover img {
-        transform: translateY(-5px);
+    .team-card:hover .card-image img {
+        transform: scale(1.04);
     }
 
-    .member-info {
-        width: 100%;
-        text-align: center;
-        padding: 0 1rem;
+    .card-body {
+        padding: 1.75rem;
     }
 
-    .member-info h3 {
-        font-size: 1.8rem;
-        font-weight: 800;
+    .card-body h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
         color: var(--text-main);
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
     }
 
-    .member-info .role {
+    .card-body .role {
         display: inline-block;
         color: var(--primary);
-        font-weight: 700;
-        font-size: 1.1rem;
-        background: rgba(73, 136, 196, 0.08);
-        padding: 0.6rem 1.25rem;
-        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        background: rgba(59, 95, 229, 0.08);
+        padding: 0.35rem 0.85rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
+    .card-body p {
+        color: var(--text-body);
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+
+    /* ============================================
+       CTA SECTION
+       ============================================ */
+    .team-cta {
+        padding: 0 2rem 6rem;
+    }
+
+    .cta-box {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        background: var(--bg-white);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 4rem 2rem;
+        border-radius: 24px;
+    }
+
+    .cta-box h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-main);
+    }
+
+    .cta-box p {
+        color: var(--text-body);
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 900px) {
+        .team-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .page-header {
+            padding: 7rem 1.5rem 2rem;
+        }
+
         .page-header h1 {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
+        }
+
+        .team-grid {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .cta-box {
+            padding: 3rem 1.5rem;
+        }
+
+        .cta-box h2 {
+            font-size: 1.8rem;
         }
     }
 </style>
